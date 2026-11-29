@@ -10,7 +10,9 @@ import com.pedropathing.math.Vector2D;
 import com.pedropathing.revhub.drivetrains.Mecanum;
 import com.pedropathing.revhub.drivetrains.MecanumConfig;
 import com.pedropathing.revhub.localizers.OTOSConfig;
-import com.pedropathing.revhub.localizers.OTOSLocalizer;
+import com.pedropathing.revhub.localizers.PinpointConfig;
+import com.pedropathing.revhub.localizers.PinpointLocalizer;
+import com.qualcomm.hardware.gobilda.GoBildaPinpointDriver;
 import com.qualcomm.robotcore.hardware.DcMotorSimple;
 import com.qualcomm.robotcore.hardware.HardwareMap;
 
@@ -31,7 +33,18 @@ public class Constants {
         c.backRightDirection.set(DcMotorSimple.Direction.FORWARD);
     });
 
-    public static OTOSConfig localizerConfig = new OTOSConfig(c -> {
+    public static PinpointConfig localizerConfig = new PinpointConfig(c -> {
+        c.name.set("pinpoint");
+        c.podType.set(GoBildaPinpointDriver.GoBildaOdometryPods.goBILDA_4_BAR_POD);
+        c.xPodOffset.set(-3.1017409);
+        c.yPodOffset.set(-6.0586013);
+        c.xPodDirection.set(GoBildaPinpointDriver.EncoderDirection.FORWARD);
+        c.yPodDirection.set(GoBildaPinpointDriver.EncoderDirection.FORWARD);
+        c.globalDistanceUnit.set(DistanceUnit.INCH);
+        c.offsetUnits.set(DistanceUnit.INCH);
+    });
+
+    public static OTOSConfig otosConfig = new OTOSConfig(c -> {
         c.name.set("sensorOtos");
         c.linearScalar.set(1.127);
         c.angularScalar.set(.98390288);
@@ -67,7 +80,7 @@ public class Constants {
 
     public static Follower create(HardwareMap h) {
         return new Follower(
-                new OTOSLocalizer(h, localizerConfig),
+                new PinpointLocalizer(h, localizerConfig),
                 new Mecanum(h, drivetrainConfig),
                 new Foresight(foresightConfig)
         );
@@ -75,7 +88,7 @@ public class Constants {
 
     public static Follower createComplementaryFollower(HardwareMap h) {
         return new Follower(
-                new ComplementaryLocalizer(h, localizerConfig),
+                new ComplementaryLocalizer(h, otosConfig),
                 new Mecanum(h, drivetrainConfig),
                 new Foresight(foresightConfig)
         );
@@ -83,7 +96,7 @@ public class Constants {
 
     public static Follower createKalmanFollower(HardwareMap h) {
         return new Follower(
-                new KalmanLocalizer(h, localizerConfig),
+                new KalmanLocalizer(h, otosConfig),
                 new Mecanum(h, drivetrainConfig),
                 new Foresight(foresightConfig)
         );

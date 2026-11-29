@@ -12,7 +12,7 @@ import org.firstinspires.ftc.teamcode.autos.BaseAuto2;
 import org.firstinspires.ftc.teamcode.autos.paths.Paths_Test5;
 import org.firstinspires.ftc.teamcode.enums.Color;
 
-@Autonomous(name = Auto_Test4.name, group = "B")
+@Autonomous(name = Auto_Test5.name, group = "B")
 public class Auto_Test5 extends BaseAuto2<Paths_Test5> {
     private final Color color = Color.BLUE;
     public static final String name = "Test Auto 5";

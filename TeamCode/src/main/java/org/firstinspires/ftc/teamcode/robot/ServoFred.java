@@ -23,7 +23,6 @@ public class ServoFred {
         claw2 = HardwareInitializer.init(hardwareMap, Servo.class, "claw2");
         motor = HardwareInitializer.init(hardwareMap, DcMotor.class, "motor");
 
-        // You will know its null cause tm.warn returns a null object reference :')
         if (claw1 == null)
             tm.warn(TelemetryUtils.ErrorLevel.CRITICAL,
                     "Claw1 is returning null! Please check the servo.");

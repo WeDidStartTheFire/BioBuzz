@@ -19,7 +19,7 @@ public class Paths_Test4 extends AutoPaths {
             point5Segment3Start, point5Segment3End, point5Segment4Start, point5Segment4End,
             point6Start, point6, point6Control1, point6Control2, point6Control3, point6Control4;
 
-    public Paths_Test4(Color pathsColor, Color autoColor) {
+    public Paths_Test4(Color autoColor) {
         super(pathsColor, autoColor);
     }
 

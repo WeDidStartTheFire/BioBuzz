@@ -5,7 +5,6 @@ import static org.firstinspires.ftc.teamcode.constants.Positions.RED_PARK;
 import static org.firstinspires.ftc.teamcode.constants.ResetConstants.HARD_RESET_WAIT;
 import static org.firstinspires.ftc.teamcode.constants.ResetConstants.SOFT_RESET_WAIT;
 import static org.firstinspires.ftc.teamcode.enums.Color.BLUE;
-import static org.firstinspires.ftc.teamcode.utils.TelemetryUtils.PrintLevel.DEBUG;
 import static org.firstinspires.ftc.teamcode.utils.TelemetryUtils.PrintLevel.INFO;
 import static org.firstinspires.ftc.teamcode.utils.TelemetryUtils.PrintLevel.VERBOSE;
 
@@ -30,7 +29,8 @@ public class TeleOpController {
     private final Follower follower;
     private final TelemetryUtils tm;
     private long lastUpdateTime;
-    private int totalMs;
+    private double totalMs;
+    private double rollingAvgDt;
     private int totalUpdates;
     private final Timer softZeroTimer = new Timer(), hardZeroTimer = new Timer();
     private boolean softResetDone = false, hardResetDone = false;
@@ -60,7 +60,6 @@ public class TeleOpController {
      * start() method of the OpMode.
      */
     public void start() {
-        robot.limelight.start();
     }
 
     /**
@@ -69,13 +68,15 @@ public class TeleOpController {
      */
     public void update() {
         long t = System.nanoTime();
-        int ms = 0;
+        double ms = 0;
         if (lastUpdateTime != 0) {
-            ms = Math.toIntExact((t - lastUpdateTime) / 1_000_000);
+            ms = (double) (t - lastUpdateTime) / 1_000_000;
+            rollingAvgDt = rollingAvgDt * 0.98 + ms * 0.02;
             totalMs += ms;
             totalUpdates++;
-            tm.print("dt (ms)", ms, VERBOSE);
-            tm.print("avg dt (ms)", totalMs / totalUpdates, VERBOSE);
+            tm.print("dt (ms)", ((int) (ms * 100)) / 100.0, VERBOSE);
+            tm.print("avg dt (ms)", ((int) (totalMs / totalUpdates * 100)) / 100.0, VERBOSE);
+            tm.print("rolling avg dt (ms)", ((int) (rollingAvgDt * 100)) / 100.0, VERBOSE);
         }
         lastUpdateTime = t;
         if (gamepad2.rightStickButtonWasPressed()) {
@@ -86,6 +87,7 @@ public class TeleOpController {
         robot.turret.rotateManual(gamepad2.right_stick_x * .001 * ms);
         updateLauncherTeleOp();
         updateIntake();
+        drivetrainLogic();
         robot.think();
         robot.update();
         tm.updateOnlyPanels(7);
@@ -97,7 +99,7 @@ public class TeleOpController {
     public void stop() {
         robot.stop();
         tm.showLogs();
-        tm.update();
+        tm.forceUpdate();
     }
 
     /**
@@ -163,7 +165,7 @@ public class TeleOpController {
         fieldCentric = fieldCentric && !robotCentric;
         tm.drawRobot(follower);
         Pose pose = robot.drivetrain.pose();
-        if (pose != null) tm.print(pose, DEBUG);
+        if (pose != null) tm.print(pose, VERBOSE);
         if (usePedro) driveController.updateTeleOp(gamepad1, fieldCentric);
         else driveController.updateTeleOpNoPedro(gamepad1, fieldCentric);
     }

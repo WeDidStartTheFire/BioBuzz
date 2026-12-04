@@ -20,6 +20,8 @@ import org.firstinspires.ftc.teamcode.robot.Robot;
 import org.firstinspires.ftc.teamcode.robot.mechanisms.Turret;
 import org.firstinspires.ftc.teamcode.utils.TelemetryUtils;
 
+import java.util.HashMap;
+
 public abstract class BaseAuto2<T extends AutoPaths> extends OpMode {
     protected Robot robot;
     protected Follower follower;
@@ -32,6 +34,7 @@ public abstract class BaseAuto2<T extends AutoPaths> extends OpMode {
     private double lastUpdateTime = 0;
     private int totalMs = 0;
     private int totalUpdates = 0;
+    private HashMap<Integer, Runnable> customStateMap;
     protected T paths;
 
     protected abstract Command getAutoRoutine();
@@ -46,8 +49,8 @@ public abstract class BaseAuto2<T extends AutoPaths> extends OpMode {
      * @param name       Name of the auto
      * @see configure()
      */
-    protected void configure(Class<T> pathsClass, Color color, String name) {
-        configure(pathsClass, color, name, true);
+    protected void configure(Class<T> pathsClass, Color color, String name, HashMap<Integer, Runnable> customStateMap) {
+        configure(pathsClass, color, name, true, customStateMap);
     }
 
     /**
@@ -61,10 +64,11 @@ public abstract class BaseAuto2<T extends AutoPaths> extends OpMode {
      * @see configure()
      */
     protected void configure(Class<T> pathsClass, Color color, String name,
-                             boolean addColorToName) {
+                             boolean addColorToName, HashMap<Integer, Runnable> customStateMap) {
         this.paths = AutoPaths.get(pathsClass, color);
         this.color = color;
         this.name = addColorToName ? color + name : name;
+        this.customStateMap = customStateMap;
     }
 
     /**
@@ -96,7 +100,7 @@ public abstract class BaseAuto2<T extends AutoPaths> extends OpMode {
     public final void init() {
         configure();
         robot = new Robot(hardwareMap, telemetry, new MatchContext(AUTO, color));
-        autoStates = new AutoStatesV2(robot, null, robot.tm());
+        autoStates = new AutoStatesV2(robot, customStateMap, robot.tm());
         follower = robot.drivetrain.follower;
         follower.setPose(paths.start());
         tm = robot.tm();
@@ -121,7 +125,6 @@ public abstract class BaseAuto2<T extends AutoPaths> extends OpMode {
     public final void loop() {
         onLoop();
         Scheduler.execute();
-        autoStates.update();
 
         robot.readSensors();
         robot.think();
@@ -152,7 +155,6 @@ public abstract class BaseAuto2<T extends AutoPaths> extends OpMode {
     @Override
     public final void stop() {
         Scheduler.reset();
-        autoStates.setCurrentState("IDLE");
         robot.drivetrain.update();
         follower.stop();
         Pose pose = robot.drivetrain.pose();

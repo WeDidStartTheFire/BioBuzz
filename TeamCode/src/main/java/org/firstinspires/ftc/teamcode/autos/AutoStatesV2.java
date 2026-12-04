@@ -12,14 +12,30 @@ import java.util.HashMap;
 import java.util.Objects;
 
 public class AutoStatesV2 {
-    public String currentState = "IDLE";
+    public int currentState = BaseStates.IDLE.getID();
 
     private final Robot robot;
     private final TelemetryUtils tm;
 
-    HashMap<String, Runnable> stateMap = new HashMap<>();
+    public enum BaseStates {
+        IDLE(0),
+        SHOOT(1),
+        INTAKE(2);
 
-    public AutoStatesV2(Robot robot, @Nullable HashMap<String, Runnable> customStateMap, TelemetryUtils tm) {
+        public final int id;
+
+        BaseStates(int id) {
+            this.id = id;
+        }
+
+        public int getID() {
+            return id;
+        }
+    }
+
+    HashMap<Integer, Runnable> stateMap = new HashMap<>();
+
+    public AutoStatesV2(Robot robot, @Nullable HashMap<Integer, Runnable> customStateMap, TelemetryUtils tm) {
         this.tm = tm;
         if (customStateMap != null) stateMap.putAll(customStateMap);
         this.robot = robot;
@@ -40,19 +56,25 @@ public class AutoStatesV2 {
         };
     }
 
-    /**
-     * Inserts the default commands. This should always go in the init function of you
-     * auto or teleop!
-     **/
-    public void insertDefaultStates() {
-        stateMap.put("SHOOT", shoot());
-        stateMap.put("INTAKE", intake());
-        stateMap.put("IDLE", idle());
+    public void appendBaseStates() {
+        for (BaseStates state : BaseStates.values()) {
+            switch (state) {
+                case IDLE:
+                    stateMap.put(state.getID(), idle());
+                    break;
+                case SHOOT:
+                    stateMap.put(state.getID(), shoot());
+                    break;
+                case INTAKE:
+                    stateMap.put(state.getID(), intake());
+                    break;
+            }
+        }
     }
 
-    public Command setCurrentState(String state) {
+    public Command setCurrentState(Integer state) {
         return Command.build()
-                .setStart(() -> setCurrentState(state))
+                .setStart(() -> currentState = state)
                 .setDone(() -> Objects.equals(currentState, state));
     }
 

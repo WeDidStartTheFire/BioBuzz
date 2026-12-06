@@ -45,8 +45,8 @@ public class Paths_Test5 extends AutoPaths {
     @Override
     protected void buildPoints() {
         start = poseFactory.of(80.25, 132.25, 270);
-        point1 = poseFactory.of(80.25, 132.25, 270);
-        path1Start = poseFactory.of(80.25, 132.25, 270);
+        point1 = poseFactory.of(80.24, 132.24, 270);
+        path1Start = poseFactory.of(80.24, 132.24, 270);
         path1 = poseFactory.of(128.6434, 94.8969, 0);
         point3 = poseFactory.of(120, 94.9, -150);
         point3Segment1Start = poseFactory.of(120, 94.9, 0);

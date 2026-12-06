@@ -15,7 +15,6 @@ import com.pedropathing.math.Velocity;
 import com.pedropathing.utils.Timer;
 import com.qualcomm.robotcore.hardware.DcMotor;
 import com.qualcomm.robotcore.hardware.DcMotorEx;
-import com.qualcomm.robotcore.hardware.DcMotorSimple;
 import com.qualcomm.robotcore.hardware.HardwareMap;
 import com.qualcomm.robotcore.hardware.VoltageSensor;
 
@@ -59,7 +58,6 @@ public class Launcher implements Subsystem {
             launcherMotor.setTargetPosition(0);
             launcherMotor.setPIDFCoefficients(DcMotor.RunMode.RUN_USING_ENCODER, launcherReversePIDF);
             launcherMotor.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
-            launcherMotor.setDirection(DcMotorSimple.Direction.REVERSE);
         }
         spinningTimer = new Timer();
         velocityModifier = 0;

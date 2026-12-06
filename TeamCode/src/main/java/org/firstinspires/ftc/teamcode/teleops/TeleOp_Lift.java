@@ -1,5 +1,6 @@
 package org.firstinspires.ftc.teamcode.teleops;
 
+import com.bylazar.configurables.annotations.Configurable;
 import com.qualcomm.robotcore.eventloop.opmode.OpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 
@@ -10,6 +11,7 @@ import org.firstinspires.ftc.teamcode.robot.Lift;
 import org.firstinspires.ftc.teamcode.robot.Robot;
 
 @TeleOp(name = "TeleOp_Lift", group = "A")
+@Configurable
 public class TeleOp_Lift extends OpMode {
 
     private TeleOpController teleop;
@@ -17,6 +19,9 @@ public class TeleOp_Lift extends OpMode {
     private Robot robot;
     private Lift lift;
     private Claw claw;
+    public static double LIFT_MOVE_UP_POWER = 0.7;
+    public static double LIFT_MOVE_DOWN_POWER = -0.6;
+    public static double LIFT_IDLE_POWER = 0.1;
 
     enum State {
         UP,
@@ -29,13 +34,13 @@ public class TeleOp_Lift extends OpMode {
     private void updateStates() {
         switch (currentState) {
             case UP:
-                lift.setLiftMotorPower(1);
+                lift.setLiftMotorPower(LIFT_MOVE_UP_POWER);
                 break;
             case DOWN:
-                lift.setLiftMotorPower(-1);
+                lift.setLiftMotorPower(LIFT_MOVE_DOWN_POWER);
                 break;
             case IDLE:
-                lift.setLiftMotorPower(0.1);
+                lift.setLiftMotorPower(LIFT_IDLE_POWER);
                 break;
         }
     }

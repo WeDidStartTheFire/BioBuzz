@@ -7,6 +7,8 @@ import static org.firstinspires.ftc.teamcode.constants.LaunchConstants.launcherP
 import static org.firstinspires.ftc.teamcode.constants.LaunchConstants.launcherReversePIDF;
 import static org.firstinspires.ftc.teamcode.enums.Hardware.LAUNCHER_MOTOR;
 
+import static java.lang.Math.max;
+
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 
@@ -31,13 +33,9 @@ public class Launcher implements Subsystem {
     private final @Nullable DcMotorEx launcherMotor;
     private final @NonNull Timer spinningTimer;
     private boolean spinning = false;
-    private @Nullable Pose lastPose;
-    private @Nullable Velocity lastVel;
-    private double lastGoalVel;
     private double cachedPower = 0;
     private final PIDFController pidController = new PIDFController(launcherPIDF);
     private final VoltageSensor voltageSensor;
-    private final TelemetryUtils tm;
     private double cachedVel;
     private double velocityModifier;
     private final @NonNull PoseGetter poseGetter;
@@ -50,7 +48,6 @@ public class Launcher implements Subsystem {
      * @param tm          TelemetryUtils instance for debugging output
      */
     public Launcher(HardwareMap hardwareMap, TelemetryUtils tm, @NonNull PoseGetter poseGetter) {
-        this.tm = tm;
         this.poseGetter = poseGetter;
         voltageSensor = hardwareMap.voltageSensor.iterator().next();
         launcherMotor = HardwareInitializer.init(hardwareMap, tm, LAUNCHER_MOTOR);
@@ -73,7 +70,7 @@ public class Launcher implements Subsystem {
      * @return The target velocity in ticks/sec
      */
     public double getGoalVel() {
-        return LAUNCHER_VEL;
+        return LAUNCHER_VEL + velocityModifier;
         //        return getGoalVel(poseGetter.pose(), poseGetter.vel());
     }
 
@@ -100,8 +97,8 @@ public class Launcher implements Subsystem {
         pidController.setTarget(goalVel);
         pidController.updateFeedForwardInput(goalVel);
         pidController.updatePosition(motorVel);
-        double voltage = Math.max(voltageSensor.getVoltage(), 1e-6);
-        power = pidController.calculate() * 12.0 / voltage;
+        double voltage = max(voltageSensor.getVoltage(), 1e-6);
+        power = max(0, pidController.calculate() * 12.0 / voltage);
     }
 
     public double getPower() {

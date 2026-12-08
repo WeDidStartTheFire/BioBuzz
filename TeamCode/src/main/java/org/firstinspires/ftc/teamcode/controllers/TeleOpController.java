@@ -177,7 +177,6 @@ public class TeleOpController {
     public void updateIntake() {
         if (gamepad1.right_trigger > 0.3) intakeController.intake();
         else if (gamepad1.right_bumper) intakeController.outtake();
-        else if (gamepad1.left_bumper) intakeController.manualIntake();
         else if (intakeController.isBusy()) intakeController.stop();
         intakeController.update();
     }
@@ -187,9 +186,9 @@ public class TeleOpController {
      * Updates launcher controls during TeleOp mode. Handles manual spin, intake, and launching.
      */
     public void updateLauncherTeleOp() {
-        if (gamepad2.dpadUpWasPressed()) robot.launcher.increaseVelocityModifier(25);
-        if (gamepad2.dpadDownWasPressed()) robot.launcher.increaseVelocityModifier(-25);
-        if (gamepad2.right_trigger >= 0.5) robot.launcher.spin();
+        if (gamepad1.dpadUpWasPressed()) robot.launcher.increaseVelocityModifier(25);
+        if (gamepad1.dpadDownWasPressed()) robot.launcher.increaseVelocityModifier(-25);
+        if (gamepad1.left_bumper) robot.launcher.spin();
         else robot.launcher.stop();
 
         tm.print("Launcher Power", robot.launcher.getPower(), VERBOSE);

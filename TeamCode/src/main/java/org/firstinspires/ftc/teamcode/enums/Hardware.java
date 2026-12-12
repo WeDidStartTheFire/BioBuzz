@@ -14,6 +14,7 @@ import com.qualcomm.robotcore.hardware.IMU;
 import com.qualcomm.robotcore.hardware.Servo;
 import com.qualcomm.robotcore.hardware.TouchSensor;
 
+import org.firstinspires.ftc.robotcore.external.hardware.camera.WebcamName;
 import org.firstinspires.ftc.teamcode.utils.TelemetryUtils;
 
 public enum Hardware {
@@ -38,7 +39,8 @@ public enum Hardware {
     INTAKE_SERVO_A("Intake Servo A", CRServo.class, "intakeServoA", Hub.EXPANSION, PortType.SERVO, 3, HIGH),
     INTAKE_SERVO_B("Intake Servo B (roller)", CRServo.class, "intakeServoB", Hub.EXPANSION, PortType.SERVO, 4, LOW),
     INTAKE_SERVO_C("Intake Servo C", CRServo.class, "intakeServoC", Hub.EXPANSION, PortType.SERVO, 5, HIGH),
-    IMU("IMU", IMU.class, "imu", Hub.CONTROL, PortType.I2C, 0, MEDIUM);
+    IMU("IMU", IMU.class, "imu", Hub.CONTROL, PortType.I2C, 0, MEDIUM),
+    WEBCAM("Webcam", WebcamName.class, "Webcam 1", Hub.CONTROL, PortType.USB, -1, MEDIUM);
 
     public final String name;
     public final Class<?> classOrInterface;

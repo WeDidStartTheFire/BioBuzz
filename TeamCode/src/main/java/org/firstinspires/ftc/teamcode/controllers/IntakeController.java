@@ -19,7 +19,6 @@ public class IntakeController {
     private enum State {
         IDLE,
         INTAKE,
-        MANUAL_INTAKE,
         OUTTAKE,
     }
 
@@ -74,11 +73,6 @@ public class IntakeController {
     public void intake() {
         isBusy = true;
         setState(State.INTAKE);
-    }
-
-    public void manualIntake() {
-        isBusy = true;
-        setState(State.MANUAL_INTAKE);
     }
 
     /**

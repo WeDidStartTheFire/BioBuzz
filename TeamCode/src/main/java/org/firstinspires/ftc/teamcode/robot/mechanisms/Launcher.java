@@ -6,6 +6,7 @@ import static org.firstinspires.ftc.teamcode.constants.LaunchConstants.LAUNCHER_
 import static org.firstinspires.ftc.teamcode.constants.LaunchConstants.launcherPIDF;
 import static org.firstinspires.ftc.teamcode.constants.LaunchConstants.launcherReversePIDF;
 import static org.firstinspires.ftc.teamcode.enums.Hardware.LAUNCHER_MOTOR;
+import static org.firstinspires.ftc.teamcode.utils.ProjectileSolver.getLaunchSolution;
 
 import static java.lang.Math.max;
 
@@ -24,6 +25,7 @@ import org.firstinspires.ftc.teamcode.PoseGetter;
 import org.firstinspires.ftc.teamcode.pedro.controllers.PIDFController;
 import org.firstinspires.ftc.teamcode.robot.HardwareInitializer;
 import org.firstinspires.ftc.teamcode.robot.Subsystem;
+import org.firstinspires.ftc.teamcode.utils.ProjectileSolver;
 import org.firstinspires.ftc.teamcode.utils.TelemetryUtils;
 
 import java.util.concurrent.TimeUnit;
@@ -70,8 +72,7 @@ public class Launcher implements Subsystem {
      * @return The target velocity in ticks/sec
      */
     public double getGoalVel() {
-        return LAUNCHER_VEL + velocityModifier;
-        //        return getGoalVel(poseGetter.pose(), poseGetter.vel());
+        return getGoalVel(poseGetter.pose(), poseGetter.vel());
     }
 
     /**
@@ -81,7 +82,11 @@ public class Launcher implements Subsystem {
      * @return The target velocity in ticks/sec
      */
     public double getGoalVel(@Nullable Pose pose, @Nullable Velocity vel) {
-        return 1000;
+        if (pose == null) return LAUNCHER_VEL + velocityModifier;
+        ProjectileSolver.LaunchSolution sol = getLaunchSolution(pose, vel);
+        if (sol == null) return LAUNCHER_VEL + velocityModifier;
+        double launcherVel = BALL_VEL_TO_MOTOR_VEL_COEFF * sol.w + BALL_VEL_TO_MOTOR_VEL_CONST;
+        return launcherVel + velocityModifier;
     }
 
     /**

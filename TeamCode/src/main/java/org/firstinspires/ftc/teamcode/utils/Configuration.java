@@ -35,7 +35,7 @@ public final class Configuration {
             case C:
                 return c;
             default:
-                return 0;
+                return a;
         }
     }
 

@@ -1,48 +1,43 @@
 package org.firstinspires.ftc.teamcode.utils;
 
-import androidx.annotation.Nullable;
+import org.firstinspires.ftc.teamcode.enums.Robots;
 
 import java.io.BufferedReader;
-import java.io.BufferedWriter;
-import java.io.File;
 import java.io.FileReader;
-import java.io.FileWriter;
-import java.io.IOException;
+import java.util.Objects;
 
-public class Configuration {
-    TelemetryUtils tm;
-    BufferedReader reader;
+public final class Configuration {
+    public static Robots CURRENT_ROBOT = getCurrentRobot(); // Can probably be final, but isn't just for testing reasons
 
-    public Configuration(TelemetryUtils tm) {
-        this.tm = tm;
-    }
-
-    public void createNew(String name) {
-        BufferedWriter writer;
-        File file;
-
-        file = new File("robot.txt");
+    private static Robots getCurrentRobot() {
         try {
-            writer = new BufferedWriter(new FileWriter(file));
-        } catch (IOException e) {
-            throw new RuntimeException(e);
-        }
-
-        if (file.canWrite()) {
-            Utils.addLine(writer, name);
-        } else {
-            tm.warn(TelemetryUtils.ErrorLevel.CRITICAL, "The config is read-only!");
+            BufferedReader reader = new BufferedReader(new FileReader("robot.txt"));
+            if (Objects.equals(reader.readLine(), "A")) {
+                return Robots.A;
+            } else if (Objects.equals(reader.readLine(), "B")) {
+                return Robots.B;
+            } else if (Objects.equals(reader.readLine(), "C")) {
+                return Robots.C;
+            } else {
+                return Robots.A;
+            }
+        } catch (Exception ignored) {
+            return Robots.A;
         }
     }
 
-    @Nullable
-    public Object[] read() {
-        try {
-            reader = new BufferedReader(new FileReader("robot.txt"));
-            return reader.lines().toArray();
-        } catch (IOException e) {
-            tm.warn(TelemetryUtils.ErrorLevel.CRITICAL, String.join(" ", "Failed to read config", e.toString()));
+    public static double get(double a, double b, double c) {
+        switch (CURRENT_ROBOT) {
+            case A:
+                return a;
+            case B:
+                return b;
+            case C:
+                return c;
+            default:
+                return 0;
         }
-        return null;
     }
+
+    // Add more get() functions for other types
 }

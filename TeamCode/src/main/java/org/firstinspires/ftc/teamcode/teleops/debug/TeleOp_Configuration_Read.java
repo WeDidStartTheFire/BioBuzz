@@ -21,11 +21,9 @@ public class TeleOp_Configuration_Read extends OpMode {
         robot = new Robot(hardwareMap, telemetry, new MatchContext(MatchContext.Mode.TELEOP, Color.BLUE));
         tm = robot.tm();
 
+        tm.print("Config dir:", Configuration.DIR, TelemetryUtils.PrintLevel.INFO);
         tm.print(LaunchConstants.LAUNCHER_HEIGHT, TelemetryUtils.PrintLevel.INFO);
-        Configuration.CURRENT_ROBOT = Robots.B;
-        tm.print(LaunchConstants.LAUNCHER_HEIGHT, TelemetryUtils.PrintLevel.INFO);
-        Configuration.CURRENT_ROBOT = Robots.C;
-        tm.print(LaunchConstants.LAUNCHER_HEIGHT, TelemetryUtils.PrintLevel.INFO);
+        tm.print(Configuration.CURRENT_ROBOT, TelemetryUtils.PrintLevel.INFO);
 
         stop();
     }

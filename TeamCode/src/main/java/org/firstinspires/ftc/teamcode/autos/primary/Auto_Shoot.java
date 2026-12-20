@@ -58,5 +58,6 @@ public class Auto_Shoot extends BaseAuto2<Paths_Shoot> {
     @Override
     protected void configure() {
         super.configure(pathsClass, color, name, false);
+        this.timer = new Timer();
     }
 }

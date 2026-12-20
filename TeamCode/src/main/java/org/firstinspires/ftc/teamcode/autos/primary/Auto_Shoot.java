@@ -10,11 +10,12 @@ import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
 import org.firstinspires.ftc.teamcode.autos.BaseAuto2;
 import org.firstinspires.ftc.teamcode.autos.paths.Paths_Shoot;
 import org.firstinspires.ftc.teamcode.enums.Color;
+import org.firstinspires.ftc.teamcode.robot.mechanisms.Intake;
 
 @Autonomous(name = Auto_Shoot.name, group = "B")
 public class Auto_Shoot extends BaseAuto2<Paths_Shoot> {
 
-    private final Color color = Color.BLUE;
+    private final Color color = Color.RED;
     public static final String name = "Shoot Auto";
     private final Class<Paths_Shoot> pathsClass = Paths_Shoot.class;
     private Timer timer;
@@ -27,13 +28,20 @@ public class Auto_Shoot extends BaseAuto2<Paths_Shoot> {
 
     private Command spin() {
         return Command.build()
-                .setStart(() -> robot.launcher.spin())
+                .setStart(() -> {
+                    robot.launcher.spin();
+                    wait(2f);
+                    robot.intake.setBehavior(Intake.Behavior.INTAKE);
+                })
                 .setDone(() -> true);
     }
 
     private Command stopSpinning() {
         return Command.build()
-                .setStart(() -> robot.launcher.stop())
+                .setStart(() -> {
+                    robot.launcher.stop();
+                    robot.intake.setBehavior(Intake.Behavior.OFF);
+                })
                 .setDone(() -> true);
     }
 

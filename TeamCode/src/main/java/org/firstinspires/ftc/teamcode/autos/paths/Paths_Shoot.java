@@ -8,7 +8,7 @@ import org.firstinspires.ftc.teamcode.enums.Color;
 
 public class Paths_Shoot extends AutoPaths {
 
-    public static final Color pathsColor = Color.BLUE;
+    public static final Color pathsColor = Color.RED;
     private Pose start, path1, path1Control1;
 
     public Paths_Shoot(Color pathsColor, Color autoColor) {

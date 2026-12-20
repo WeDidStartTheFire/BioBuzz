@@ -49,7 +49,6 @@ public class TestBusSpeed extends OpMode {
     public void loop() {
         if (gamepad1.aWasPressed()) {
             robot.colorSensor.setBusSpeed(LynxI2cDeviceSynch.BusSpeed.FAST_400K);
-            robot.drivetrain.setOtosBusSpeed(LynxI2cDeviceSynch.BusSpeed.FAST_400K);
             fastMode = true;
             totalColorCalls = 0;
             totalOTOSCalls = 0;
@@ -58,7 +57,6 @@ public class TestBusSpeed extends OpMode {
         }
         if (gamepad1.bWasPressed()) {
             robot.colorSensor.setBusSpeed(LynxI2cDeviceSynch.BusSpeed.STANDARD_100K);
-            robot.drivetrain.setOtosBusSpeed(LynxI2cDeviceSynch.BusSpeed.STANDARD_100K);
             fastMode = false;
             totalColorCalls = 0;
             totalOTOSCalls = 0;
@@ -74,7 +72,7 @@ public class TestBusSpeed extends OpMode {
         tm.print("Color Sensor Time (ms)", (t1 - t0) * 1000, VERBOSE);
         tm.print("Color Sensor Avg Time (ms)", totalColorTime / totalColorCalls * 1000, VERBOSE);
         t0 = getRuntime();
-        if (robot.drivetrain.otos != null) robot.drivetrain.follower.update();
+        robot.drivetrain.follower.update();
         t1 = getRuntime();
         totalOTOSTime += t1 - t0;
         totalOTOSCalls++;

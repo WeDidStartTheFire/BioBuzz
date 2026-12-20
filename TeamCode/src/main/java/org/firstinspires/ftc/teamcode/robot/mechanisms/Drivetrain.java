@@ -11,7 +11,6 @@ import static org.firstinspires.ftc.teamcode.enums.Hardware.DRIVETRAIN_LEFT_BACK
 import static org.firstinspires.ftc.teamcode.enums.Hardware.DRIVETRAIN_LEFT_FRONT_MOTOR;
 import static org.firstinspires.ftc.teamcode.enums.Hardware.DRIVETRAIN_RIGHT_BACK_MOTOR;
 import static org.firstinspires.ftc.teamcode.enums.Hardware.DRIVETRAIN_RIGHT_FRONT_MOTOR;
-import static org.firstinspires.ftc.teamcode.enums.Hardware.SPARKFUN_OTOS;
 import static org.firstinspires.ftc.teamcode.utils.TelemetryUtils.ErrorLevel.CRITICAL;
 
 import androidx.annotation.Nullable;
@@ -40,7 +39,6 @@ public class Drivetrain implements Subsystem, PoseGetter {
     private final DcMotorEx lf, lb, rf, rb;
     private final @Nullable IMU imu;
     public Follower follower;
-    public final @Nullable SparkFunOTOS otos;
     private @Nullable Pose pose;
     private @Nullable Velocity vel;
     private boolean validPose = false;
@@ -77,7 +75,6 @@ public class Drivetrain implements Subsystem, PoseGetter {
     public Drivetrain(HardwareMap hardwareMap, TelemetryUtils tm, MatchContext context) {
         this.hardwareMap = hardwareMap;
         follower = Constants.create(hardwareMap);
-        otos = HardwareInitializer.init(hardwareMap, tm, SPARKFUN_OTOS);
 
         imu = HardwareInitializer.init(hardwareMap, tm, Hardware.IMU);
         if (imu != null) {
@@ -142,11 +139,6 @@ public class Drivetrain implements Subsystem, PoseGetter {
     public double getYaw(AngleUnit angleUnit) {
         if (imu == null) return 0;
         return imu.getRobotOrientation(INTRINSIC, ZYX, angleUnit).firstAngle;
-    }
-
-    public void setOtosBusSpeed(LynxI2cDeviceSynch.BusSpeed busSpeed) {
-        if (otos == null) return;
-        ((LynxI2cDeviceSynch) otos.getDeviceClient()).setBusSpeed(busSpeed);
     }
 
     /**

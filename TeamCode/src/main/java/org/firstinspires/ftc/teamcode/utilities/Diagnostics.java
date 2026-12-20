@@ -17,7 +17,6 @@ import static org.firstinspires.ftc.teamcode.enums.Hardware.INTAKE_SERVO_C;
 import static org.firstinspires.ftc.teamcode.enums.Hardware.LAUNCHER_MOTOR;
 import static org.firstinspires.ftc.teamcode.enums.Hardware.LED;
 import static org.firstinspires.ftc.teamcode.enums.Hardware.LIMELIGHT;
-import static org.firstinspires.ftc.teamcode.enums.Hardware.SPARKFUN_OTOS;
 import static org.firstinspires.ftc.teamcode.enums.Hardware.TOUCH_SENSOR_A;
 import static org.firstinspires.ftc.teamcode.enums.Hardware.TOUCH_SENSOR_B;
 import static org.firstinspires.ftc.teamcode.enums.Hardware.TURRET_MOTOR;
@@ -66,7 +65,6 @@ public class Diagnostics extends LinearOpMode {
         HardwareInitializer.init(hardwareMap, tm, TURRET_TOUCH_SENSOR);
 
         HardwareInitializer.init(hardwareMap, tm, LIMELIGHT);
-        HardwareInitializer.init(hardwareMap, tm, SPARKFUN_OTOS);
 
         HardwareInitializer.init(hardwareMap, tm, FEEDER_SERVO_A);
         HardwareInitializer.init(hardwareMap, tm, FEEDER_SERVO_B);

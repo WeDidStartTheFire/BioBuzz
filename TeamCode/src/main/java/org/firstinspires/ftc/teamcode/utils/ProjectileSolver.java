@@ -1,5 +1,6 @@
 package org.firstinspires.ftc.teamcode.utils;
 
+import static org.firstinspires.ftc.teamcode.constants.LaunchConstants.BLUE_AUDIENCE_TARGET;
 import static org.firstinspires.ftc.teamcode.constants.LaunchConstants.LAUNCHER_ANGLE;
 import static org.firstinspires.ftc.teamcode.constants.LaunchConstants.LAUNCHER_HEIGHT;
 import static java.lang.Math.abs;
@@ -11,10 +12,7 @@ import androidx.annotation.Nullable;
 import com.pedropathing.math.Pose;
 import com.pedropathing.math.Velocity;
 
-import org.firstinspires.ftc.robotcore.external.navigation.AngleUnit;
-import org.firstinspires.ftc.robotcore.external.navigation.Pose3D;
 import org.firstinspires.ftc.robotcore.external.navigation.Position;
-import org.firstinspires.ftc.robotcore.external.navigation.YawPitchRollAngles;
 import org.firstinspires.ftc.teamcode.PoseGetter;
 
 public class ProjectileSolver {
@@ -46,12 +44,10 @@ public class ProjectileSolver {
      */
     public static @Nullable LaunchSolution getLaunchSolution(@NonNull Pose pose,
                                                              @Nullable Velocity vel) {
-        Pose3D targetPose = new Pose3D(new Position(),
-                new YawPitchRollAngles(AngleUnit.RADIANS, 0, 0, 0, 0));
+        Position targetPose = BLUE_AUDIENCE_TARGET;
         return solveLaunch(pose.x(), pose.y(), LAUNCHER_HEIGHT,
                 vel == null ? 0 : vel.vx, vel == null ? 0 : vel.vy,
-                targetPose.getPosition().x, targetPose.getPosition().y, targetPose.getPosition().z,
-                LAUNCHER_ANGLE);
+                targetPose.x, targetPose.y, targetPose.z, LAUNCHER_ANGLE);
     }
 
     /**
@@ -110,7 +106,7 @@ public class ProjectileSolver {
 
         // Solve for positive root of quartic
         double t = findPositiveRoot(a, b, c, d);
-        if (t <= 0) return null;
+        if (t <= 0 || Double.isNaN(t)) return null;
 
         // Compute horizontal velocity of the projectile
         double ux = (dx / t) - vx;
@@ -135,7 +131,9 @@ public class ProjectileSolver {
      * @return Lowest positive real root, or negative one if there is no real root
      */
     public static double findPositiveRoot(double a, double b, double c, double d) {
-        double t = sqrt((-b + sqrt(b * b - 4 * a * d)) / (2 * a));
+        double discriminant = b * b - 4 * a * d;
+        if (discriminant < 0) return -1;
+        double t = sqrt((-b + sqrt(discriminant)) / (2 * a));
         for (int i = 0; i < 10; i++)
             t -= solveQuartic(t, a, b, c, d) / quarticDerivative(t, a, b, c);
         return abs(solveQuartic(t, a, b, c, d)) > 1 ? -1 : t;

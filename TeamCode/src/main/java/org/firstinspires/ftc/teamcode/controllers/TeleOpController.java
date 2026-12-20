@@ -2,8 +2,6 @@ package org.firstinspires.ftc.teamcode.controllers;
 
 import static org.firstinspires.ftc.teamcode.constants.Positions.BLUE_PARK;
 import static org.firstinspires.ftc.teamcode.constants.Positions.RED_PARK;
-import static org.firstinspires.ftc.teamcode.constants.ResetConstants.HARD_RESET_WAIT;
-import static org.firstinspires.ftc.teamcode.constants.ResetConstants.SOFT_RESET_WAIT;
 import static org.firstinspires.ftc.teamcode.enums.Color.BLUE;
 import static org.firstinspires.ftc.teamcode.utils.TelemetryUtils.PrintLevel.INFO;
 import static org.firstinspires.ftc.teamcode.utils.TelemetryUtils.PrintLevel.VERBOSE;
@@ -13,13 +11,9 @@ import com.pedropathing.math.Pose;
 import com.pedropathing.utils.Timer;
 import com.qualcomm.robotcore.hardware.Gamepad;
 
-import org.firstinspires.ftc.teamcode.enums.LEDColors;
 import org.firstinspires.ftc.teamcode.robot.Robot;
-import org.firstinspires.ftc.teamcode.robot.mechanisms.LED;
 import org.firstinspires.ftc.teamcode.robot.mechanisms.Turret;
 import org.firstinspires.ftc.teamcode.utils.TelemetryUtils;
-
-import java.util.concurrent.TimeUnit;
 
 public class TeleOpController {
     private final Gamepad gamepad1, gamepad2;
@@ -33,7 +27,8 @@ public class TeleOpController {
     private double rollingAvgDt;
     private int totalUpdates;
     private final Timer softZeroTimer = new Timer(), hardZeroTimer = new Timer();
-    private boolean softResetDone = false, hardResetDone = false;
+    private boolean softResetDone = false;
+    private final boolean hardResetDone = false;
     private boolean robotCentric = false;
 
     /**
@@ -49,7 +44,7 @@ public class TeleOpController {
         this.robot.initBulkCache();
         tm = robot.tm();
         intakeController = new IntakeController(robot.intake, tm);
-        driveController = new DriveController(robot.drivetrain, robot.context());
+        driveController = new DriveController(robot.drivetrain, tm, robot.context());
         this.gamepad1 = gamepad1;
         this.gamepad2 = gamepad2;
         follower = robot.drivetrain.follower;
@@ -136,27 +131,27 @@ public class TeleOpController {
             softResetDone = false;
         }
         if (gamepad1.dpad_down) {
-            robot.led.setColor(LEDColors.GREEN, LED.Priority.CRITICAL);
-            if (softZeroTimer.get(TimeUnit.SECONDS) < SOFT_RESET_WAIT)
-                robot.led.setColor(LEDColors.WHITE, LED.Priority.CRITICAL);
-            else if (!softResetDone) {
-                softResetDone = driveController.softReset();
-                if (!softResetDone)
-                    robot.led.setColor(LEDColors.RED, LED.Priority.CRITICAL);
-            }
+            //            robot.led.setColor(LEDColors.GREEN, LED.Priority.CRITICAL);
+            //            if (softZeroTimer.get(TimeUnit.SECONDS) < SOFT_RESET_WAIT)
+            //                robot.led.setColor(LEDColors.WHITE, LED.Priority.CRITICAL);
+            //            else if (!softResetDone) {
+            //                softResetDone = driveController.softReset();
+            //                if (!softResetDone)
+            //                    robot.led.setColor(LEDColors.RED, LED.Priority.CRITICAL);
+            //            }
         }
         if (gamepad1.dpadUpWasPressed()) {
-            hardZeroTimer.reset();
-            hardResetDone = false;
+            //            hardZeroTimer.reset();
+            //            hardResetDone = false;
         }
         if (gamepad1.dpad_up) {
-            robot.led.setColor(LEDColors.GREEN, LED.Priority.CRITICAL);
-            if (hardZeroTimer.get(TimeUnit.SECONDS) < HARD_RESET_WAIT)
-                robot.led.setColor(LEDColors.WHITE, LED.Priority.CRITICAL);
-            else if (!hardResetDone) {
-                hardResetDone = true;
-                driveController.hardReset();
-            }
+            //            robot.led.setColor(LEDColors.GREEN, LED.Priority.CRITICAL);
+            //            if (hardZeroTimer.get(TimeUnit.SECONDS) < HARD_RESET_WAIT)
+            //                robot.led.setColor(LEDColors.WHITE, LED.Priority.CRITICAL);
+            //            else if (!hardResetDone) {
+            //                hardResetDone = true;
+            //                driveController.hardReset();
+            //            }
         }
         if (gamepad1.dpadLeftWasPressed()) robotCentric = true;
         else if (gamepad1.dpadRightWasPressed()) robotCentric = false;

@@ -7,6 +7,7 @@ import static org.firstinspires.ftc.teamcode.constants.LaunchConstants.launcherP
 import static org.firstinspires.ftc.teamcode.constants.LaunchConstants.launcherReversePIDF;
 import static org.firstinspires.ftc.teamcode.enums.Hardware.LAUNCHER_MOTOR;
 import static org.firstinspires.ftc.teamcode.utils.ProjectileSolver.getLaunchSolution;
+import static org.firstinspires.ftc.teamcode.utils.TelemetryUtils.PrintLevel.INFO;
 
 import static java.lang.Math.max;
 
@@ -42,6 +43,7 @@ public class Launcher implements Subsystem {
     private double velocityModifier;
     private final @NonNull PoseGetter poseGetter;
     private double power;
+    private final TelemetryUtils tm;
 
     /**
      * Initializes the launcher with hardware components.
@@ -51,6 +53,7 @@ public class Launcher implements Subsystem {
      */
     public Launcher(HardwareMap hardwareMap, TelemetryUtils tm, @NonNull PoseGetter poseGetter) {
         this.poseGetter = poseGetter;
+        this.tm = tm;
         voltageSensor = hardwareMap.voltageSensor.iterator().next();
         launcherMotor = HardwareInitializer.init(hardwareMap, tm, LAUNCHER_MOTOR);
         if (launcherMotor != null) {
@@ -163,7 +166,7 @@ public class Launcher implements Subsystem {
 
     @Override
     public void think() {
-
+        tm.print("velocity modifier", velocityModifier, INFO);
     }
 
     @Override

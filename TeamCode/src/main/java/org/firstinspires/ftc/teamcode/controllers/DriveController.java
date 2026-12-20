@@ -12,6 +12,7 @@ import static org.firstinspires.ftc.teamcode.constants.TeleOpConstants.teleopHea
 import static org.firstinspires.ftc.teamcode.enums.Color.BLUE;
 import static org.firstinspires.ftc.teamcode.enums.Color.RED;
 import static org.firstinspires.ftc.teamcode.utils.ProjectileSolver.getLaunchSolution;
+import static org.firstinspires.ftc.teamcode.utils.TelemetryUtils.PrintLevel.INFO;
 import static org.firstinspires.ftc.teamcode.utils.Utils.lerp;
 import static java.lang.Math.PI;
 import static java.lang.Math.abs;
@@ -28,6 +29,7 @@ import org.firstinspires.ftc.teamcode.MatchContext;
 import org.firstinspires.ftc.teamcode.pedro.controllers.PIDFController;
 import org.firstinspires.ftc.teamcode.robot.mechanisms.Drivetrain;
 import org.firstinspires.ftc.teamcode.utils.ProjectileSolver;
+import org.firstinspires.ftc.teamcode.utils.TelemetryUtils;
 
 public class DriveController {
 
@@ -35,14 +37,16 @@ public class DriveController {
     private final PIDFController headingController = new PIDFController(teleopHeadingPID);
     private boolean aiming = false, following = false;
     private final MatchContext context;
+    private final TelemetryUtils tm;
 
     /**
      * Initializes the DriveController with robot instance.
      *
      * @param drivetrain Drivetrain instance
      */
-    public DriveController(Drivetrain drivetrain, MatchContext context) {
+    public DriveController(Drivetrain drivetrain, TelemetryUtils tm, MatchContext context) {
         this.drivetrain = drivetrain;
+        this.tm = tm;
         this.context = context;
     }
 
@@ -68,8 +72,8 @@ public class DriveController {
 
     /**
      * Snaps to closest 90° angle or wall position if close enough, otherwise keeps the current
-     * angle. If {@code pose == null} (unlikely) it makes an assumption about where it's
-     * getting zeroed (human player zone corner facing human player, like in {@link #hardReset()})
+     * angle. If {@code pose == null} (unlikely) it makes an assumption about where it's getting
+     * zeroed (human player zone corner facing human player, like in {@link #hardReset()})
      */
     public boolean softReset() {
         Pose pose = drivetrain.pose();
@@ -148,9 +152,12 @@ public class DriveController {
         if (fieldCentric)
             powers = ManualDrive.fieldCentric(powers, pose == null ? 0 : pose.heading(), 0);
 
+        tm.print("aiming", aiming, INFO);
+        tm.print("w", sol == null ? 0 : sol.w, INFO);
         if (aiming && sol != null)
-            ManualDrive.headingLock(drivetrain.follower, headingController, powers, sol.phi);
-        else ManualDrive.driveOrHold(drivetrain.follower, powers);
+            powers = ManualDrive.headingLock(drivetrain.follower, headingController, powers,
+                    sol.phi);
+        ManualDrive.driveOrHold(drivetrain.follower, powers);
     }
 
     /**

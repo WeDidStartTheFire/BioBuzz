@@ -1,12 +1,8 @@
 package org.firstinspires.ftc.teamcode.robot.mechanisms;
 
-import android.util.Size;
-
 import com.qualcomm.robotcore.hardware.HardwareMap;
 
 import org.firstinspires.ftc.robotcore.external.hardware.camera.WebcamName;
-import org.firstinspires.ftc.robotcore.external.navigation.AngleUnit;
-import org.firstinspires.ftc.robotcore.external.navigation.DistanceUnit;
 import org.firstinspires.ftc.teamcode.enums.Hardware;
 import org.firstinspires.ftc.teamcode.robot.HardwareInitializer;
 import org.firstinspires.ftc.teamcode.robot.Subsystem;
@@ -44,6 +40,7 @@ public class Webcam implements Subsystem {
 
     @Override
     public void readSensors() {
+        if (processor == null) return;
         detections = processor.getDetections();
     }
 

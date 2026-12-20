@@ -1,6 +1,7 @@
 package org.firstinspires.ftc.teamcode.autos.paths;
 
-import com.pedropathing.api.Paths;
+import static com.pedropathing.api.Paths.curve;
+
 import com.pedropathing.math.Pose;
 import com.pedropathing.paths.Path;
 
@@ -21,7 +22,11 @@ public class Paths_Shoot extends AutoPaths {
     }
 
     public Path path1() {
-        return Paths.curve(start, path1Control1, path1).linear(start, path1);
+        return curve(
+                poseFactory.of(81.400, 10.250, 0.0),
+                poseFactory.of(75.325, 23.893, 0.0),
+                poseFactory.of(128.370, 24.000, 0.0)
+        ).constant(Math.toRadians(90));
     }
 
     @Override

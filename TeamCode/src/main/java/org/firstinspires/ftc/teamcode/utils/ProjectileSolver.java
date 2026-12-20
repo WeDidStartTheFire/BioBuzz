@@ -22,13 +22,13 @@ public class ProjectileSolver {
 
     public static class LaunchSolution {
 
-        /// Launch speed magnitude (relative to robot motion)
+        /// Launch speed magnitude (in/s; relative to robot motion)
         public final double w;
 
         /// Horizontal azimuth (radians, degrees?)
         public final double phi;
 
-        /// Time from launch for projectile to reach target
+        /// Time from launch for projectile to reach target in seconds
         public final double t;
 
         LaunchSolution(double w, double phi, double t) {

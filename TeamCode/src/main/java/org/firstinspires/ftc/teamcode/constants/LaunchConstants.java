@@ -16,6 +16,6 @@ public class LaunchConstants {
     public static PIDFCoefficients launcherPIDF = new PIDFCoefficients(.003, 0, 0, .00055);
     public static com.qualcomm.robotcore.hardware.PIDFCoefficients launcherReversePIDF =
             new com.qualcomm.robotcore.hardware.PIDFCoefficients(80, 0, 0, 20);
-    public static double BALL_VEL_TO_MOTOR_VEL_COEFF = 4.45;
-    public static double BALL_VEL_TO_MOTOR_VEL_CONST = 466;
+    public static double BALL_VEL_TO_MOTOR_VEL_COEFF = 6.9138124144;
+    public static double BALL_VEL_TO_MOTOR_VEL_CONST = 165.6416017921;
 }

@@ -15,6 +15,7 @@ import org.firstinspires.ftc.teamcode.robot.mechanisms.LED;
 import org.firstinspires.ftc.teamcode.robot.mechanisms.Launcher;
 import org.firstinspires.ftc.teamcode.robot.mechanisms.Limelight;
 import org.firstinspires.ftc.teamcode.robot.mechanisms.Turret;
+import org.firstinspires.ftc.teamcode.robot.mechanisms.Webcam;
 import org.firstinspires.ftc.teamcode.utils.TelemetryUtils;
 
 import java.util.ArrayList;
@@ -27,6 +28,7 @@ public class Robot implements Subsystem {
     public final Limelight limelight;
     public final Launcher launcher;
     public final LED led;
+    public final Webcam webcam;
     public final Turret turret;
     public final HardwareMap hardwareMap;
     private final MatchContext context;
@@ -45,6 +47,7 @@ public class Robot implements Subsystem {
         limelight = new Limelight(hardwareMap, tm);
         launcher = new Launcher(hardwareMap, tm, PoseGetter.from(drivetrain));
         turret = new Turret(hardwareMap, tm, PoseGetter.from(drivetrain));
+        webcam = new Webcam(hardwareMap, tm);
 
         subsystems.add(drivetrain);
         subsystems.add(intake);
@@ -53,6 +56,7 @@ public class Robot implements Subsystem {
         subsystems.add(limelight);
         subsystems.add(launcher);
         subsystems.add(turret);
+        subsystems.add(webcam);
     }
 
     /**

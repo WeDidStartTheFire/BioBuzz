@@ -4,7 +4,6 @@ import static com.qualcomm.robotcore.hardware.DcMotor.RunMode.RUN_TO_POSITION;
 import static com.qualcomm.robotcore.hardware.DcMotor.RunMode.RUN_USING_ENCODER;
 import static com.qualcomm.robotcore.hardware.DcMotor.ZeroPowerBehavior.BRAKE;
 import static com.qualcomm.robotcore.hardware.DcMotor.ZeroPowerBehavior.FLOAT;
-import static com.qualcomm.robotcore.hardware.DcMotorSimple.Direction.REVERSE;
 import static org.firstinspires.ftc.robotcore.external.navigation.AxesOrder.ZYX;
 import static org.firstinspires.ftc.robotcore.external.navigation.AxesReference.INTRINSIC;
 import static org.firstinspires.ftc.teamcode.constants.DrivetrainConstants.IMU_PARAMS;
@@ -40,7 +39,6 @@ import org.firstinspires.ftc.teamcode.utils.TelemetryUtils;
 public class Drivetrain implements Subsystem, PoseGetter {
     private final DcMotorEx lf, lb, rf, rb;
     private final @Nullable IMU imu;
-    private double lfPower, lbPower, rfPower, rbPower;
     public Follower follower;
     public final @Nullable SparkFunOTOS otos;
     private @Nullable Pose pose;
@@ -107,11 +105,6 @@ public class Drivetrain implements Subsystem, PoseGetter {
         }
 
         if (lf != null) {
-            lf.setDirection(REVERSE);
-            lb.setDirection(REVERSE);
-            rf.setDirection(DcMotorEx.Direction.FORWARD);
-            rb.setDirection(DcMotorEx.Direction.FORWARD);
-
             if (context.isAuto()) setZeroPowerBehavior(BRAKE);
             else setZeroPowerBehavior(FLOAT);
 
@@ -213,10 +206,10 @@ public class Drivetrain implements Subsystem, PoseGetter {
      * @param rfPower Right front motor velocity
      */
     public void setMotorVelocities(double lbPower, double rbPower, double lfPower, double rfPower) {
-        this.lbPower = lbPower;
-        this.rbPower = rbPower;
-        this.lfPower = lfPower;
-        this.rfPower = rfPower;
+        lb.setVelocity(lbPower);
+        rb.setVelocity(rbPower);
+        lf.setVelocity(lfPower);
+        rf.setVelocity(rfPower);
     }
 
     /**

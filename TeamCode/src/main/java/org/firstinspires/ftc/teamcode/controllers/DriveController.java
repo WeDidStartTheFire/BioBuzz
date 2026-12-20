@@ -136,8 +136,7 @@ public class DriveController {
         if (!drivetrain.follower.isBusy() && following) following = false;
 
         aiming = aiming && abs(gp.right_stick_x) <= .05;
-        ProjectileSolver.LaunchSolution sol = aiming ?
-                getLaunchSolution(drivetrain) : null;
+        ProjectileSolver.LaunchSolution sol = aiming ? getLaunchSolution(drivetrain) : null;
 
         double forward = gp.left_stick_y * speedMultiplier *
                 (context.alliance() == RED || !fieldCentric ? -1 : 1);

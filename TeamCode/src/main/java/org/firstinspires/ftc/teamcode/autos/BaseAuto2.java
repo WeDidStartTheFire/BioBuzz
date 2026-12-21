@@ -24,7 +24,6 @@ public abstract class BaseAuto2<T extends AutoPaths> extends OpMode {
     protected Robot robot;
     protected Follower follower;
     private IntakeController intakeController;
-    protected Pose shootPose;
     protected TelemetryUtils tm;
     private Color color;
     private String name;
@@ -133,7 +132,7 @@ public abstract class BaseAuto2<T extends AutoPaths> extends OpMode {
         tm.print("Intake State", intakeController.getState(), INFO);
         Pose pose = robot.drivetrain.pose();
         if (pose != null) tm.print(pose, DEBUG);
-        tm.print("Motor Goal Vel", robot.launcher.getGoalVel(shootPose, null), VERBOSE);
+        tm.print("Motor Goal Vel", robot.launcher.getGoalVel(pose, null), VERBOSE);
         tm.print("Launcher Vel", robot.launcher.getCachedVel(), VERBOSE);
         double t = getRuntime();
         if (lastUpdateTime != 0) {

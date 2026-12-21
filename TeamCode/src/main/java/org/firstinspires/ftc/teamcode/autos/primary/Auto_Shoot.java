@@ -20,7 +20,7 @@ public class Auto_Shoot extends BaseAuto2<Paths_Shoot> {
     private final Class<Paths_Shoot> pathsClass = Paths_Shoot.class;
     private Timer timer;
 
-    private Command wait(float amount) {
+    private Command wait(double amount) {
         return Command.build()
                 .setStart(timer::reset)
                 .setDone(() -> timer.seconds() >= amount);
@@ -28,12 +28,10 @@ public class Auto_Shoot extends BaseAuto2<Paths_Shoot> {
 
     private Command spin() {
         return Command.build()
-                .setStart(() -> {
-                    robot.launcher.spin();
-                    wait(2f);
-                    robot.intake.setBehavior(Intake.Behavior.INTAKE);
-                })
-                .setDone(() -> true);
+                .setStart(timer::reset)
+                .setExecute(() -> robot.launcher.spin())
+                .setDone(() -> timer.seconds() >= 2)
+                .setEnd((endCondition) -> robot.intake.setBehavior(Intake.Behavior.INTAKE));
     }
 
     private Command stopSpinning() {
@@ -49,7 +47,7 @@ public class Auto_Shoot extends BaseAuto2<Paths_Shoot> {
     protected Command getAutoRoutine() {
         return sequential(
                 spin(),
-                wait(3f),
+                wait(3.0),
                 stopSpinning(),
                 follow(follower, paths.path1())
         );

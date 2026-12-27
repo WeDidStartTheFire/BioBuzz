@@ -22,9 +22,12 @@ import com.qualcomm.robotcore.hardware.DcMotorEx;
 import com.qualcomm.robotcore.hardware.HardwareMap;
 import com.qualcomm.robotcore.hardware.VoltageSensor;
 
+import org.firstinspires.ftc.teamcode.MatchContext;
 import org.firstinspires.ftc.teamcode.PoseGetter;
+import org.firstinspires.ftc.teamcode.enums.Color;
 import org.firstinspires.ftc.teamcode.pedro.controllers.PIDFController;
 import org.firstinspires.ftc.teamcode.robot.HardwareInitializer;
+import org.firstinspires.ftc.teamcode.robot.Robot;
 import org.firstinspires.ftc.teamcode.robot.Subsystem;
 import org.firstinspires.ftc.teamcode.utils.ProjectileSolver;
 import org.firstinspires.ftc.teamcode.utils.TelemetryUtils;
@@ -43,6 +46,7 @@ public class Launcher implements Subsystem {
     private double velocityModifier;
     private final @NonNull PoseGetter poseGetter;
     private double power;
+    private final Color color;
     private final TelemetryUtils tm;
 
     /**
@@ -51,9 +55,10 @@ public class Launcher implements Subsystem {
      * @param hardwareMap HardwareMap containing motor configurations
      * @param tm          TelemetryUtils instance for debugging output
      */
-    public Launcher(HardwareMap hardwareMap, TelemetryUtils tm, @NonNull PoseGetter poseGetter) {
+    public Launcher(HardwareMap hardwareMap, TelemetryUtils tm, @NonNull PoseGetter poseGetter, Color color) {
         this.poseGetter = poseGetter;
         this.tm = tm;
+        this.color = color;
         voltageSensor = hardwareMap.voltageSensor.iterator().next();
         launcherMotor = HardwareInitializer.init(hardwareMap, tm, LAUNCHER_MOTOR);
         if (launcherMotor != null) {
@@ -86,7 +91,7 @@ public class Launcher implements Subsystem {
      */
     public double getGoalVel(@Nullable Pose pose, @Nullable Velocity vel) {
         if (pose == null) return LAUNCHER_VEL + velocityModifier;
-        ProjectileSolver.LaunchSolution sol = getLaunchSolution(pose, vel);
+        ProjectileSolver.LaunchSolution sol = getLaunchSolution(pose, vel, color);
         if (sol == null) return LAUNCHER_VEL + velocityModifier;
         double launcherVel = BALL_VEL_TO_MOTOR_VEL_COEFF * sol.w + BALL_VEL_TO_MOTOR_VEL_CONST;
         return launcherVel + velocityModifier;

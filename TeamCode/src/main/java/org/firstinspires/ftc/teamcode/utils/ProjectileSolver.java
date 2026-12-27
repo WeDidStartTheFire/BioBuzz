@@ -1,8 +1,11 @@
 package org.firstinspires.ftc.teamcode.utils;
 
 import static org.firstinspires.ftc.teamcode.constants.LaunchConstants.BLUE_AUDIENCE_TARGET;
+import static org.firstinspires.ftc.teamcode.constants.LaunchConstants.BLUE_STAGE_TARGET;
 import static org.firstinspires.ftc.teamcode.constants.LaunchConstants.LAUNCHER_ANGLE;
 import static org.firstinspires.ftc.teamcode.constants.LaunchConstants.LAUNCHER_HEIGHT;
+import static org.firstinspires.ftc.teamcode.constants.LaunchConstants.RED_AUDIENCE_TARGET;
+import static org.firstinspires.ftc.teamcode.constants.LaunchConstants.RED_STAGE_TARGET;
 import static java.lang.Math.abs;
 import static java.lang.Math.sqrt;
 
@@ -14,6 +17,7 @@ import com.pedropathing.math.Velocity;
 
 import org.firstinspires.ftc.robotcore.external.navigation.Position;
 import org.firstinspires.ftc.teamcode.PoseGetter;
+import org.firstinspires.ftc.teamcode.enums.Color;
 
 public class ProjectileSolver {
     static final double g = 386.0885826772; // Constant for gravity in in/s^2
@@ -43,8 +47,18 @@ public class ProjectileSolver {
      * @return LaunchSolution containing launch parameters, or null if no solution exists
      */
     public static @Nullable LaunchSolution getLaunchSolution(@NonNull Pose pose,
-                                                             @Nullable Velocity vel) {
-        Position targetPose = BLUE_AUDIENCE_TARGET;
+                                                             @Nullable Velocity vel,
+                                                             @Nullable Color color) {
+        Position targetPose;
+
+        if (color == Color.RED || color == null) {
+            if (pose.y() < 70.75) targetPose = RED_AUDIENCE_TARGET;
+            else targetPose = RED_STAGE_TARGET;
+        } else {
+            if (pose.y() < 70.75) targetPose = BLUE_AUDIENCE_TARGET;
+            else targetPose = BLUE_STAGE_TARGET;
+        }
+
         return solveLaunch(pose.x(), pose.y(), LAUNCHER_HEIGHT,
                 vel == null ? 0 : vel.vx, vel == null ? 0 : vel.vy,
                 targetPose.x, targetPose.y, targetPose.z, LAUNCHER_ANGLE);
@@ -56,9 +70,9 @@ public class ProjectileSolver {
      * @param poseGetter PoseGetter to get pose and velocity from
      * @return LaunchSolution containing launch parameters, or null if no solution exists
      */
-    public static @Nullable LaunchSolution getLaunchSolution(PoseGetter poseGetter) {
+    public static @Nullable LaunchSolution getLaunchSolution(PoseGetter poseGetter, Color color) {
         Pose pose = poseGetter.pose();
-        return pose == null ? null : getLaunchSolution(pose, poseGetter.vel());
+        return pose == null ? null : getLaunchSolution(pose, poseGetter.vel(), color);
     }
 
 

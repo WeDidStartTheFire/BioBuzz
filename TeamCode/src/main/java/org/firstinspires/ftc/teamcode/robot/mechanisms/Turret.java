@@ -39,6 +39,7 @@ import com.qualcomm.robotcore.hardware.TouchSensor;
 import com.qualcomm.robotcore.hardware.VoltageSensor;
 
 import org.firstinspires.ftc.teamcode.PoseGetter;
+import org.firstinspires.ftc.teamcode.enums.Color;
 import org.firstinspires.ftc.teamcode.pedro.controllers.PIDFController;
 import org.firstinspires.ftc.teamcode.robot.HardwareInitializer;
 import org.firstinspires.ftc.teamcode.robot.Subsystem;
@@ -59,6 +60,7 @@ public class Turret implements Subsystem {
     private double offset = 0;
     private int timesNotReset = 0;
     private boolean reset = false;
+    private Color color;
     private final @NonNull PoseGetter poseGetter;
     private double power;
 
@@ -66,9 +68,10 @@ public class Turret implements Subsystem {
         GOAL, NONE, HOLD, MANUAL
     }
 
-    public Turret(HardwareMap hardwareMap, TelemetryUtils tm, @NonNull PoseGetter poseGetter) {
+    public Turret(HardwareMap hardwareMap, TelemetryUtils tm, @NonNull PoseGetter poseGetter, Color color) {
         this.tm = tm;
         this.poseGetter = poseGetter;
+        this.color = color;
         voltageSensor = hardwareMap.voltageSensor.iterator().next();
         turretMotor = HardwareInitializer.init(hardwareMap, tm, TURRET_MOTOR);
         if (turretMotor != null) {
@@ -152,7 +155,7 @@ public class Turret implements Subsystem {
         if (!reset && timesNotReset < MAX_TIMES_NOT_RESET) return;
 
         if (target == Target.GOAL) {
-            ProjectileSolver.LaunchSolution sol = ProjectileSolver.getLaunchSolution(poseGetter);
+            ProjectileSolver.LaunchSolution sol = ProjectileSolver.getLaunchSolution(poseGetter, color);
             if (sol == null) return;
             setFieldCentricAngle(sol.phi);
         }

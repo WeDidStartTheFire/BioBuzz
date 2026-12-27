@@ -45,8 +45,8 @@ public class Robot implements Subsystem {
         colorSensor = new ColorSensor(hardwareMap, tm);
         led = new LED(hardwareMap, tm);
         limelight = new Limelight(hardwareMap, tm);
-        launcher = new Launcher(hardwareMap, tm, PoseGetter.from(drivetrain));
-        turret = new Turret(hardwareMap, tm, PoseGetter.from(drivetrain));
+        launcher = new Launcher(hardwareMap, tm, PoseGetter.from(drivetrain), context.alliance());
+        turret = new Turret(hardwareMap, tm, PoseGetter.from(drivetrain), context.alliance());
         webcam = new Webcam(hardwareMap, tm);
 
         subsystems.add(drivetrain);

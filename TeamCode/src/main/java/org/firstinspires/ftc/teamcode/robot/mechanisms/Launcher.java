@@ -14,6 +14,7 @@ import static java.lang.Math.max;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 
+import com.pedropathing.ivy.Command;
 import com.pedropathing.math.Pose;
 import com.pedropathing.math.Velocity;
 import com.pedropathing.utils.Timer;
@@ -221,5 +222,17 @@ public class Launcher implements Subsystem {
 
     public double getCachedVel() {
         return cachedVel;
+    }
+
+    public Command shoot() {
+        return Command.build()
+                .setStart(this::spin)
+                .setDone(() -> toSpeed(getVel()));
+    }
+
+    public Command stopSpinning() {
+        return Command.build()
+                .setStart(this::stop)
+                .setDone(() -> true);
     }
 }

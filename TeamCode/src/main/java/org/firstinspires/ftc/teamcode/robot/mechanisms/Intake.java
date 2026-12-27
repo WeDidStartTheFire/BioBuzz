@@ -5,6 +5,7 @@ import static org.firstinspires.ftc.teamcode.enums.Hardware.INTAKE_MOTOR;
 
 import androidx.annotation.Nullable;
 
+import com.pedropathing.ivy.Command;
 import com.qualcomm.robotcore.hardware.DcMotorEx;
 import com.qualcomm.robotcore.hardware.HardwareMap;
 
@@ -60,5 +61,11 @@ public class Intake implements Subsystem {
     public void stop() {
         behavior = Behavior.OFF;
         if (intakeMotor != null) intakeMotor.setPower(0);
+    }
+
+    public Command setIntake(Behavior behavior) {
+        return Command.build()
+                .setStart(() -> setBehavior(behavior))
+                .setDone(() -> true);
     }
 }

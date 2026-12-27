@@ -7,7 +7,9 @@ import static java.lang.Math.toRadians;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 
+import com.pedropathing.ivy.Command;
 import com.pedropathing.math.Pose;
+import com.pedropathing.utils.Timer;
 
 import org.firstinspires.ftc.robotcore.external.navigation.Pose3D;
 import org.firstinspires.ftc.teamcode.SavedVariables;
@@ -92,5 +94,12 @@ public class Utils {
             weightedSineSum += weights.get(i) * Math.sin(angles.get(i));
         }
         return Math.atan2(weightedSineSum, weightedCosineSum);
+    }
+
+    public Command delay(double delay) {
+        Timer timer = new Timer();
+        return Command.build()
+                .setStart(timer::reset)
+                .setDone(() -> timer.seconds() >= delay);
     }
 }

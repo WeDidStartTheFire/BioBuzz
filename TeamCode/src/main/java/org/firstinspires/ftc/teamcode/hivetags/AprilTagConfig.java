@@ -32,7 +32,7 @@ public class AprilTagConfig {
     /** Focus length sentinel: leave the camera's focus length alone. */
     public static final double FOCUS_LENGTH_UNCHANGED = -1;
 
-    public static final long EXPOSURE_AUTO = 0;
+    public static final long EXPOSURE_AUTO = 51000;
     public static final int GAIN_UNCHANGED = -1;
     public static final float DECIMATION_MIN = 1f;
     public static final float DECIMATION_MAX = 4f;
@@ -88,7 +88,7 @@ public class AprilTagConfig {
      * lenses (Arducam OV9281) report no supported mode and the dashboard says so instead of
      * offering a slider that does nothing.
      */
-    public volatile String focusMode = FOCUS_CONTINUOUS;
+    public volatile String focusMode = FOCUS_FIXED;
     /** Manual focus length for {@link #FOCUS_FIXED}; -1 leaves it alone. */
     public volatile double focusLength = FOCUS_LENGTH_UNCHANGED;
     /** Real tag side length in inches. Every range is derived from it. */
@@ -109,7 +109,7 @@ public class AprilTagConfig {
      * scorable or not, so this no longer hides anything.
      */
     public volatile boolean showUnscorable = true;
-    public volatile boolean liveView = false;
+    public volatile boolean liveView = true;
     /**
      * True when the camera is mounted upside down (rotated 180 degrees about its lens axis). Webcam
      * frames are rotated back before detection, so poses, boxes and the live view all read upright.
@@ -119,7 +119,7 @@ public class AprilTagConfig {
     public volatile boolean flipUpsideDown = false;
 
     /** Pitch of an upright cell's tag cluster. Calibrate it from the dashboard. */
-    public volatile double hiveBaselinePitchDeg = 0.0;
+    public volatile double hiveBaselinePitchDeg = -3.6;
     public volatile double hiveTippedThresholdDeg = 25.0;
 
     private boolean dirty = true;
@@ -320,9 +320,9 @@ public class AprilTagConfig {
     }
 
     /**
-     * Reduces what a user pasted
-     * (<a href="https://limelight.local:5801/">https://limelight.local:5801/</a>) to a bare
-     * host. The dashboard link and the REST calls each add their own port.
+     * Reduces what a user pasted (<a
+     * href="https://limelight.local:5801/">https://limelight.local:5801/</a>) to a bare host. The
+     * dashboard link and the REST calls each add their own port.
      */
     static String sanitizeHost(String raw) {
         if (raw == null) {

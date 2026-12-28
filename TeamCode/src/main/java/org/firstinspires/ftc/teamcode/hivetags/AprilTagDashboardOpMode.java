@@ -307,6 +307,19 @@ public class AprilTagDashboardOpMode extends OpMode implements AprilTagDashboard
                         "bearing (deg)",
                         String.format(Locale.US, "%.1f", target.ftcPose.bearing)
                 );
+                AprilTagDetection nearest = null;
+                for (AprilTagDetection d : latestDetections) {
+                    if (d.ftcPose != null
+                            && (nearest == null || d.ftcPose.range < nearest.ftcPose.range)) {
+                        nearest = d;
+                    }
+                }
+                double hivePitch = nearest == null ? Double.NaN : nearest.ftcPose.pitch;
+                boolean isTipped = AprilTagConfig.isTipped(
+                        hivePitch, config.hiveBaselinePitchDeg,
+                        config.hiveTippedThresholdDeg
+                );
+                telemetry.addData("tipped", isTipped);
             } else {
                 telemetry.addLine(
                         "no scorable target - "
@@ -1499,8 +1512,8 @@ public class AprilTagDashboardOpMode extends OpMode implements AprilTagDashboard
         }
         AprilTagConfig.field(sb, "expMinUs", (double) cachedExpMin).append(',');
         AprilTagConfig.field(sb, "expMaxUs", (double) cachedExpMax).append(',');
-        AprilTagConfig.field(sb, "gainMin", (double) cachedGainMin).append(',');
-        AprilTagConfig.field(sb, "gainMax", (double) cachedGainMax).append(',');
+        AprilTagConfig.field(sb, "gainMin", cachedGainMin).append(',');
+        AprilTagConfig.field(sb, "gainMax", cachedGainMax).append(',');
         AprilTagConfig.field(sb, "expSupported", expSupported).append(',');
         AprilTagConfig.field(sb, "expModes", expModesSupported).append(',');
         AprilTagConfig.field(sb, "expModeActual", expModeActual).append(',');
@@ -1633,7 +1646,7 @@ public class AprilTagDashboardOpMode extends OpMode implements AprilTagDashboard
         } else {
             AprilTagConfig.field(sb, "name", name).append(',');
         }
-        AprilTagConfig.field(sb, "id", (double) id).append(',');
+        AprilTagConfig.field(sb, "id", id).append(',');
         // Every tag id behind this detection: the tag's own id for a single, all
         // member ids for a cluster (which has no id of its own).
         sb.append("\"ids\":[");
@@ -1653,9 +1666,9 @@ public class AprilTagDashboardOpMode extends OpMode implements AprilTagDashboard
         sb.append("],");
         AprilTagConfig.field(sb, "meta", meta).append(',');
         AprilTagConfig.field(sb, "scorable", AprilTagTargeting.isScorable(d, config)).append(',');
-        AprilTagConfig.field(sb, "percent", (double) percent).append(',');
-        AprilTagConfig.field(sb, "margin", (double) margin, 1).append(',');
-        AprilTagConfig.field(sb, "hamming", (double) hamming).append(',');
+        AprilTagConfig.field(sb, "percent", percent).append(',');
+        AprilTagConfig.field(sb, "margin", margin, 1).append(',');
+        AprilTagConfig.field(sb, "hamming", hamming).append(',');
         // A detection can have no solved pose (no solver, a failed solve, or a tag the
         // SDK could not
         // localise). Sending nulls keeps the tag on the dashboard instead of throwing

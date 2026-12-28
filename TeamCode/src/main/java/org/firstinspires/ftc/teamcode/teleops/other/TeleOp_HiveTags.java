@@ -17,6 +17,7 @@ import org.firstinspires.ftc.teamcode.hivetags.AprilTagTargeting;
 import org.firstinspires.ftc.teamcode.robot.Robot;
 import org.firstinspires.ftc.teamcode.utils.TelemetryUtils;
 import org.firstinspires.ftc.vision.VisionPortal;
+import org.firstinspires.ftc.vision.apriltag.AprilTagClusterDetection;
 import org.firstinspires.ftc.vision.apriltag.AprilTagClusterMemberMetadata;
 import org.firstinspires.ftc.vision.apriltag.AprilTagClusterMetadata;
 import org.firstinspires.ftc.vision.apriltag.AprilTagDetection;
@@ -67,6 +68,8 @@ public class TeleOp_HiveTags extends OpMode {
     @Override
     public void loop() {
         List<AprilTagDetection> detections = processor.getDetections();
+        boolean isCluster = false;
+
 
         AprilTagDetection target = AprilTagTargeting.bestTarget(detections, config);
         if (target == null) tm.print(AprilTagTargeting.noTargetReason(detections, config), INFO);
@@ -74,6 +77,7 @@ public class TeleOp_HiveTags extends OpMode {
 
         AprilTagDetection nearest = null;
         for (AprilTagDetection d : detections) {
+            isCluster = d instanceof AprilTagClusterDetection;
             if (d.ftcPose != null
                     && (nearest == null || d.ftcPose.range < nearest.ftcPose.range)) {
                 nearest = d;
@@ -85,10 +89,10 @@ public class TeleOp_HiveTags extends OpMode {
                 config.hiveTippedThresholdDeg
         );
 
-
         tm.print("Does detections exist? ", !detections.isEmpty(), INFO);
         tm.print("Detections: ", detections, INFO);
         tm.print("Tipped? ", isTipped, INFO);
+        tm.print("Is Cluster?", isCluster, INFO);
 
         tm.update();
     }

@@ -31,6 +31,7 @@ public class Paths_8Pt_Up extends AutoPaths {
                 poseFactory.of(113.972, 102.851, 0.0),
                 poseFactory.of(114.450, 103.486, 0.0),
                 poseFactory.of(126.500, 48.000, 0.0)
-        ).linear(Math.toRadians(-90), Math.toRadians(180));
+        ).linear(poseFactory.of(0, 0, -90).heading(),
+                poseFactory.of(0, 0, 180).heading());
     }
 }

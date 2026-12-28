@@ -4,9 +4,9 @@ import org.json.JSONException;
 import org.json.JSONObject;
 
 /**
- * Runtime settings for the dashboard. Fields are written from the HTTP threads.
- * Anything that touches the camera or the processor raises a dirty flag and is
- * applied by the OpMode loop, so camera calls never happen on an HTTP thread.
+ * Runtime settings for the dashboard. Fields are written from the HTTP threads. Anything that
+ * touches the camera or the processor raises a dirty flag and is applied by the OpMode loop, so
+ * camera calls never happen on an HTTP thread.
  */
 public class AprilTagConfig {
 
@@ -32,15 +32,14 @@ public class AprilTagConfig {
     /** Focus length sentinel: leave the camera's focus length alone. */
     public static final double FOCUS_LENGTH_UNCHANGED = -1;
 
-    public static final long EXPOSURE_AUTO = -1;
+    public static final long EXPOSURE_AUTO = 0;
     public static final int GAIN_UNCHANGED = -1;
     public static final float DECIMATION_MIN = 1f;
     public static final float DECIMATION_MAX = 4f;
     public static final String POSE_SOLVER_DEFAULT = "OPENCV_ITERATIVE";
 
     /**
-     * WEBCAM detects through the SDK. LIMELIGHT reads results the camera computes
-     * itself.
+     * WEBCAM detects through the SDK. LIMELIGHT reads results the camera computes itself.
      */
     public static final String MODE_WEBCAM = "WEBCAM";
     public static final String MODE_LIMELIGHT = "LIMELIGHT";
@@ -53,32 +52,31 @@ public class AprilTagConfig {
     /** 1 to 120 Hz. 100 is the rate Limelight's own examples use. */
     public volatile int limelightPollHz = 100;
     /**
-     * Overrides the host the SDK reports, for a camera renamed away from
-     * limelight.local. Empty means use the SDK's address.
+     * Overrides the host the SDK reports, for a camera renamed away from limelight.local. Empty
+     * means use the SDK's address.
      */
     public volatile String limelightHost = "";
     /** Pipeline slot (0-9) to hold the camera on, or -1 to leave it as it is. */
     public volatile int limelightPipeline = -1;
     /**
-     * JSON object of tag id to name, e.g. {"1":"R_HIVE"}. Limelight results carry
-     * no names and the alliance rule needs them.
+     * JSON object of tag id to name, e.g. {"1":"R_HIVE"}. Limelight results carry no names and the
+     * alliance rule needs them.
      */
     public volatile String tagNames = "{}";
     /**
-     * One-shot request, not a setting: set by a dashboard POST, cleared by the
-     * OpMode loop, never serialized.
+     * One-shot request, not a setting: set by a dashboard POST, cleared by the OpMode loop, never
+     * serialized.
      */
     public volatile boolean pushTagSize = false;
     /**
-     * Index into {@link #RES_W}/{@link #RES_H}. Defaults to 1280x720: it is the
-     * lowest resolution every known FTC webcam (Logitech and Arducam alike)
-     * streams in YUY2, and Arducam global-shutter cameras stream nothing at
-     * 640x480 in YUY2 at all - that was the black-screen bug.
+     * Index into {@link #RES_W}/{@link #RES_H}. Defaults to 1280x720: it is the lowest resolution
+     * every known FTC webcam (Logitech and Arducam alike) streams in YUY2, and Arducam
+     * global-shutter cameras stream nothing at 640x480 in YUY2 at all - that was the black-screen
+     * bug.
      */
     public volatile int resolution = 1;
     /**
-     * Higher values trade recall for speed: a 24 px tag at 2x is 12 px and may drop
-     * out.
+     * Higher values trade recall for speed: a 24 px tag at 2x is 12 px and may drop out.
      */
     public volatile float decimation = 1f;
     public volatile long exposureUs = EXPOSURE_AUTO;
@@ -86,20 +84,20 @@ public class AprilTagConfig {
     /** One of {@link #STREAM_AUTO}/{@link #STREAM_YUY2}/{@link #STREAM_MJPEG}. */
     public volatile int streamFormat = STREAM_AUTO;
     /**
-     * Autofocus mode. Defaults to CONTINUOUS (the camera keeps focusing for
-     * video). Fixed-focus lenses (Arducam OV9281) report no supported mode and
-     * the dashboard says so instead of offering a slider that does nothing.
+     * Autofocus mode. Defaults to CONTINUOUS (the camera keeps focusing for video). Fixed-focus
+     * lenses (Arducam OV9281) report no supported mode and the dashboard says so instead of
+     * offering a slider that does nothing.
      */
     public volatile String focusMode = FOCUS_CONTINUOUS;
     /** Manual focus length for {@link #FOCUS_FIXED}; -1 leaves it alone. */
     public volatile double focusLength = FOCUS_LENGTH_UNCHANGED;
     /** Real tag side length in inches. Every range is derived from it. */
     public volatile double tagSizeIn = 5.0;
-    public volatile double fovDeg = 65.0;
+    public volatile double fovDeg = 55.0;
     /**
-     * Defaults to ANY so a first run shows every tag as a target while tuning;
-     * set RED or BLUE for a match so only your alliance's tags are targets.
-     * Detection listing never depends on this either way.
+     * Defaults to ANY so a first run shows every tag as a target while tuning; set RED or BLUE for
+     * a match so only your alliance's tags are targets. Detection listing never depends on this
+     * either way.
      */
     public volatile String alliance = "ANY";
     public volatile double maxRollDeg = 90.0;
@@ -107,17 +105,16 @@ public class AprilTagConfig {
     public volatile float minDecisionMargin = 0f;
     public volatile String poseSolver = POSE_SOLVER_DEFAULT;
     /**
-     * Retained for JSON compatibility with older dashboard posts. Detections are
-     * always listed now, scorable or not, so this no longer hides anything.
+     * Retained for JSON compatibility with older dashboard posts. Detections are always listed now,
+     * scorable or not, so this no longer hides anything.
      */
     public volatile boolean showUnscorable = true;
     public volatile boolean liveView = false;
     /**
-     * True when the camera is mounted upside down (rotated 180 degrees about its
-     * lens axis). Webcam frames are rotated back before detection, so poses,
-     * boxes and the live view all read upright. Limelight results cannot be
-     * re-imaged, so {@code LimelightBridge} applies the equivalent correction to
-     * bearing, elevation, roll and camera-space x/y instead.
+     * True when the camera is mounted upside down (rotated 180 degrees about its lens axis). Webcam
+     * frames are rotated back before detection, so poses, boxes and the live view all read upright.
+     * Limelight results cannot be re-imaged, so {@code LimelightBridge} applies the equivalent
+     * correction to bearing, elevation, roll and camera-space x/y instead.
      */
     public volatile boolean flipUpsideDown = false;
 
@@ -130,8 +127,7 @@ public class AprilTagConfig {
     private String lastTagNames = null;
 
     /**
-     * Merges a partial JSON object (only the keys the dashboard changed) into the
-     * config.
+     * Merges a partial JSON object (only the keys the dashboard changed) into the config.
      */
     public synchronized void applyJson(String body) {
         if (body == null || body.isEmpty()) {
@@ -216,8 +212,7 @@ public class AprilTagConfig {
     }
 
     /**
-     * Returns true once after any change, so camera work is applied once per
-     * change.
+     * Returns true once after any change, so camera work is applied once per change.
      */
     public synchronized boolean consumeDirty() {
         boolean d = dirty;
@@ -270,22 +265,22 @@ public class AprilTagConfig {
         field(sb, "cameraName", cameraName).append(',');
         field(sb, "cameraMode", cameraMode).append(',');
         field(sb, "limelightName", limelightName).append(',');
-        field(sb, "limelightPollHz", (double) limelightPollHz).append(',');
+        field(sb, "limelightPollHz", limelightPollHz).append(',');
         field(sb, "limelightHost", limelightHost).append(',');
-        field(sb, "limelightPipeline", (double) limelightPipeline).append(',');
+        field(sb, "limelightPipeline", limelightPipeline).append(',');
         sb.append("\"tagNames\":").append(isJsonObject(tagNames) ? tagNames : "{}").append(',');
-        field(sb, "resolution", (double) resolution).append(',');
+        field(sb, "resolution", resolution).append(',');
         field(sb, "decimation", decimation, 1).append(',');
         field(sb, "exposureUs", (double) exposureUs).append(',');
-        field(sb, "gain", (double) gain).append(',');
-        field(sb, "streamFormat", (double) streamFormat).append(',');
+        field(sb, "gain", gain).append(',');
+        field(sb, "streamFormat", streamFormat).append(',');
         field(sb, "focusMode", focusMode).append(',');
         field(sb, "focusLength", focusLength, 3).append(',');
         field(sb, "tagSizeIn", tagSizeIn, 2).append(',');
         field(sb, "fovDeg", fovDeg, 1).append(',');
         field(sb, "alliance", alliance).append(',');
         field(sb, "maxRollDeg", maxRollDeg, 1).append(',');
-        field(sb, "minClusterPercent", (double) minClusterPercent).append(',');
+        field(sb, "minClusterPercent", minClusterPercent).append(',');
         field(sb, "minDecisionMargin", minDecisionMargin, 1).append(',');
         field(sb, "poseSolver", poseSolver).append(',');
         field(sb, "showUnscorable", showUnscorable).append(',');
@@ -298,10 +293,9 @@ public class AprilTagConfig {
     }
 
     /**
-     * True when the cluster's pitch has moved more than {@code thresholdDeg} from
-     * the upright baseline. The cluster is on the underside of the cell, so it tips
-     * with it. A missing pitch (NaN, when nothing is detected) never reads as
-     * tipped.
+     * True when the cluster's pitch has moved more than {@code thresholdDeg} from the upright
+     * baseline. The cluster is on the underside of the cell, so it tips with it. A missing pitch
+     * (NaN, when nothing is detected) never reads as tipped.
      */
     public static boolean isTipped(double pitchDeg, double baselinePitchDeg, double thresholdDeg) {
         if (Double.isNaN(pitchDeg) || Double.isInfinite(pitchDeg)) {
@@ -326,8 +320,9 @@ public class AprilTagConfig {
     }
 
     /**
-     * Reduces what a user pasted ("https://limelight.local:5801/") to a bare host.
-     * The dashboard link and the REST calls each add their own port.
+     * Reduces what a user pasted
+     * (<a href="https://limelight.local:5801/">https://limelight.local:5801/</a>) to a bare
+     * host. The dashboard link and the REST calls each add their own port.
      */
     static String sanitizeHost(String raw) {
         if (raw == null) {
@@ -358,8 +353,7 @@ public class AprilTagConfig {
     }
 
     /**
-     * Tag id to name table parsed from {@link #tagNames}. The SDK names webcam
-     * detections itself;
+     * Tag id to name table parsed from {@link #tagNames}. The SDK names webcam detections itself;
      */
     public synchronized java.util.Map<Integer, String> tagNameMap() {
         String raw = tagNames == null ? "{}" : tagNames;
@@ -369,7 +363,7 @@ public class AprilTagConfig {
         java.util.Map<Integer, String> parsed = new java.util.TreeMap<>();
         try {
             JSONObject o = new JSONObject(raw);
-            for (java.util.Iterator<String> it = o.keys(); it.hasNext();) {
+            for (java.util.Iterator<String> it = o.keys(); it.hasNext(); ) {
                 String k = it.next();
                 try {
                     parsed.put(Integer.valueOf(k.trim()), o.getString(k));
@@ -401,7 +395,7 @@ public class AprilTagConfig {
     }
 
     public static StringBuilder field(StringBuilder sb, String key, double value) {
-        return field(sb, key, (double) value, 0);
+        return field(sb, key, value, 0);
     }
 
     public static StringBuilder field(StringBuilder sb, String key, double value, int decimals) {
@@ -409,7 +403,7 @@ public class AprilTagConfig {
         if (Double.isNaN(value) || Double.isInfinite(value)) {
             sb.append("null");
         } else if (decimals <= 0) {
-            sb.append((long) Math.round(value));
+            sb.append(Math.round(value));
         } else {
             sb.append(String.format(java.util.Locale.US, "%." + decimals + "f", value));
         }
@@ -426,22 +420,22 @@ public class AprilTagConfig {
         for (int i = 0; i < s.length(); i++) {
             char c = s.charAt(i);
             switch (c) {
-                case '"' :
+                case '"':
                     sb.append("\\\"");
                     break;
-                case '\\' :
+                case '\\':
                     sb.append("\\\\");
                     break;
-                case '\n' :
+                case '\n':
                     sb.append("\\n");
                     break;
-                case '\r' :
+                case '\r':
                     sb.append("\\r");
                     break;
-                case '\t' :
+                case '\t':
                     sb.append("\\t");
                     break;
-                default :
+                default:
                     if (c < 0x20) {
                         sb.append(String.format(java.util.Locale.US, "\\u%04x", (int) c));
                     } else {
@@ -468,15 +462,13 @@ public class AprilTagConfig {
      * {@code [resolutionIndex, STREAM_YUY2|STREAM_MJPEG]} pairs, de-duplicated.
      *
      * <p>Why a ladder: no single format/resolution works on every FTC webcam.
-     * Arducam global-shutter cameras (OV9281 and kin) stream 1280x720 and
-     * 1280x800 in YUY2 but 640x480 only in MJPEG - asking them for 640x480 YUY2
-     * (the old default) is a black screen with zero detections. Logitech
-     * cameras stream YUY2 everywhere but can run out of USB bandwidth at 720p
-     * on a shared hub, where MJPEG also works. AUTO therefore prefers MJPEG
-     * (compressed, far less bandwidth, and the only option below 720p on
-     * Arducam), then the other format at the requested resolution, then the
-     * resolutions known to work broadly. The OpMode walks this list only when
-     * a portal never reaches STREAMING with frames.
+     * Arducam global-shutter cameras (OV9281 and kin) stream 1280x720 and 1280x800 in YUY2 but
+     * 640x480 only in MJPEG - asking them for 640x480 YUY2 (the old default) is a black screen with
+     * zero detections. Logitech cameras stream YUY2 everywhere but can run out of USB bandwidth at
+     * 720p on a shared hub, where MJPEG also works. AUTO therefore prefers MJPEG (compressed, far
+     * less bandwidth, and the only option below 720p on Arducam), then the other format at the
+     * requested resolution, then the resolutions known to work broadly. The OpMode walks this list
+     * only when a portal never reaches STREAMING with frames.
      */
     public static java.util.List<int[]> streamLadder(int res, int fmt) {
         int wantRes = clampInt(res, 0, RES_W.length - 1);
